@@ -47,14 +47,14 @@ For further analysis here are R scripts uploaded, they reading final CSV table a
 ![snail](https://github.com/asenicos/snailfit/blob/d09d74e1aec6b405a88a162c43a9e49b9ccfbd69/fig2.png)
 _Example of analysis of snail **_Helix lucorum_** giant neurons_
 
-![rats](https://github.com/asenicos/snailfit/blob/d09d74e1aec6b405a88a162c43a9e49b9ccfbd69/fig3.png)
-_Example of analysis of rats' neurons_
+![rats](https://github.com/asenicos/snailfit/blob/3d1c63cb1f236827c25f7e4dc789fe446e401fea/rat_neurons.png)
+_Example of analysis of rat neurons_
 
 ![cardio](https://github.com/asenicos/snailfit/blob/d09d74e1aec6b405a88a162c43a9e49b9ccfbd69/fig5.png)
 _Example of analysis of mice cardiomyocytes APs by Snailfit alone_
 
 ![dros](https://github.com/asenicos/snailfit/blob/d09d74e1aec6b405a88a162c43a9e49b9ccfbd69/fig6.png)
-_Example of analysis of Drosophila extracellular recordings of sensory neurons APs by Snailfit alone_
+_Example of analysis of Drosophila extracellular in vivo recordings of sensory neurons APs by Snailfit alone_
 
 ![multiparameter](https://github.com/asenicos/snailfit/blob/c3e497a623b5eb3bbce0b8129e644a15e781360b/multiparameter.png)
 _Example of R script multiparameter analysis (9 of 60 parameters shown for groups split by condition)_
