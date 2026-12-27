@@ -1,6 +1,7 @@
 # Release:    publish a release with a tag such as v1.0.0, or run this by hand
-#             with an existing tag in release_tag. The finished builds are added
-#             to the release, which is created if the tag has none.
+#             with an existing tag in release_tag. Each system adds its file to
+#             the release as soon as it is built. If the tag has no release
+#             yet, the first finished build creates it.
 # Test build: Actions > release > Run workflow, leaving release_tag empty.
 #             Download the results from the bottom of the finished run.
 name: release
@@ -17,7 +18,7 @@ on:
         default: all
         options: [all, windows-latest, macos-latest, macos-15-intel, ubuntu-24.04]
       release_tag:
-        description: Existing tag to build and release, e.g. v1.0.0 (empty = test build)
+        description: "Tag to release, e.g. v1.0.0. Leave blank to only test the build (nothing is published)"
         type: string
         default: ""
 
@@ -39,9 +40,12 @@ jobs:
           || format('["{0}"]', inputs.platform)) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           # Empty means the branch or tag that started the run.
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || '' }}
 
@@ -68,23 +72,15 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  release:
-    if: github.event_name == 'release' || inputs.release_tag != ''
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          path: dist
-          merge-multiple: true
-
-      - name: Add builds to the release
+      - name: Add the build to the release
+        if: env.TAG != ''
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          # The last check covers another system creating the release first.
           gh release view "$TAG" > /dev/null 2>&1 ||
-            gh release create "$TAG" --verify-tag --generate-notes
+            gh release create "$TAG" --verify-tag --generate-notes ||
+            gh release view "$TAG" > /dev/null
           gh release upload "$TAG" dist/* --clobber
