@@ -1,0 +1,6 @@
+Nuitka[onefile]
+PySide6
+pyabf
+numpy
+scipy
+matplotlib
